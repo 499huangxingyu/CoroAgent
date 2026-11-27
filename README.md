@@ -43,10 +43,8 @@ python scripts/analyze_report_scores.py --config configs/analyze_scores_mace.yam
 ```
 
 The scorer combines the CTA report with the DL MACE probability via **adaptive
-probability-interval mapping** (`<0.20 → {0,1}`, `0.20–0.55 → {1}`, `≥0.55 → {1,2}`)
-and enforces the 2024 ESC CCS + 2023 Multimodality AUC guidelines. A Chinese prompt is
-used by default; an English variant is available at
-`corofound/reporting/prompts/adaptive_prob_interval_mapping_en.md`.
+probability-interval mapping**
+and enforces the 2024 ESC CCS + 2023 Multimodality AUC guidelines. 
 
 ---
 
