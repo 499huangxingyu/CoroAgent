@@ -3,7 +3,7 @@
 **CoroFound** is a coronary-specific 3D vision–language foundation model, and **CoroAgent** is a dual-agent framework that turns CCTA images into structured reports, longitudinal risk assessment, and guideline-informed management plans.
 
 - **Two-stage pretraining** — Stage 1 learns cardiac priors from large-scale non-contrast chest CT; Stage 2 learns coronary-specific representations from CCTA with vessel-level and *unreality* supervision.
-- **Strong transfer** — a frozen 1024-d image encoder powers vessel-level plaque/stenosis detection, in-stent restenosis, rapid plaque progression and MACE prediction.
+- **Strong transfer** — a frozen image encoder powers vessel-level plaque/stenosis detection, in-stent restenosis, rapid plaque progression and MACE prediction.
 - **Decision-making** — a report-based agent maps the four-year MACE probability to a 0/1/2 risk score and produces ESC-CCS-grounded next-step and follow-up plans.
 
 ---
@@ -17,8 +17,6 @@ pip install -r requirements.txt
 pip install -e .
 ```
 
-`torchvision` downloads the Kinetics-400 + ImageNet-22k Swin3D-B weights on first use
-(set `image_weights: none` in a config when a CoroFound checkpoint is loaded immediately).
 
 ---
 
