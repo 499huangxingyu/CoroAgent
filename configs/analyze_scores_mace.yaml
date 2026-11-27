@@ -1,0 +1,7 @@
+# Evaluate report-based MACE scores (risk stratification / prognosis).
+scores_csv: outputs/report_scoring_mace/MACE_scores_summary.csv
+horizon_months: 48
+high_risk_score: 2
+score_weight: 2.5
+prob_weight: 5.0
+out_dir: outputs/report_scoring_mace/analysis

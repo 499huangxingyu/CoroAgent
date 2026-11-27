@@ -1,0 +1,36 @@
+# Stage 1: cardiac anatomical prior learning from chest CT + reports.
+data_path: your_path/to/stage1_pairs.json          # JSON: {"train": [{image, text, hr}], "test": [...]}
+train_split: train
+
+text_model: your_path/to/text_model                 # BERT-like model dir (e.g. PubMedBERT)
+image_weights: k400_imagenet                        # torchvision swin3d_b init: k400_imagenet | k400 | none
+projection_dim: 768
+logit_scale_init: 0.07
+in_channels: 3
+
+# Randomised clinical HU windows (paper, Supplementary Methods S2.1).
+windows:
+  - [-1500, 0]
+  - [-750, 1250]
+  - [-250, 300]
+  - [-1500, 500]
+divide: max                                        # 'max' reproduces the reference code; 'range' = Eq. (2)
+restructure_report: true                           # cardiac-focused report restructuring
+max_length: 512
+
+batch_size: 4
+lr: 1.0e-6
+weight_decay: 0.1
+warmup_ratio: 0.03
+epochs: 500
+max_steps: null
+grad_clip: 1.0
+precision: bf16
+gather: true
+num_workers: 8
+
+init_checkpoint: null                              # optional Stage-1 resume checkpoint
+save_steps: 1000
+log_steps: 50
+seed: 2024
+out_dir: outputs/stage1

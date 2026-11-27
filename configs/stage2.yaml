@@ -1,0 +1,39 @@
+# Stage 2: CCTA pretraining (global CLIP + vessel-level unreality supervision).
+data_path: your_path/to/stage2_pairs.json          # JSON: {"train": [{image, text, vessels}], "test": [...]}
+train_split: train
+
+text_model: your_path/to/text_model                 # BERT-like model dir
+image_weights: k400_imagenet
+projection_dim: 768
+logit_scale_init: 0.07
+in_channels: 3
+
+# CCTA intensity window (paper, Supplementary Methods S3.1: W_CTA = [-500, 500]).
+windows:
+  - [-500, 500]
+divide: max
+restructure_report: false                          # CCTA reports are already cardiac-focused
+max_length: 512
+
+# Vessel-level supervision (LMCA / LAD / LCX / RCA).
+n_flip: 2                                          # randomly reverse 2 of 4 vessel statements
+vessel_loss_weight: 0.2                            # lambda in L2 = L_CLIP + lambda * L_US
+vessel_max_length: 64
+
+batch_size: 4
+lr: 1.0e-6
+weight_decay: 0.1
+warmup_ratio: 0.03
+epochs: 100
+max_steps: null
+grad_clip: 1.0
+precision: bf16
+gather: true
+num_workers: 8
+
+# Transfer from the Stage-1 checkpoint (paper).
+init_checkpoint: weights/corofound_stage1.safetensors
+save_steps: 1000
+log_steps: 50
+seed: 2024
+out_dir: outputs/stage2

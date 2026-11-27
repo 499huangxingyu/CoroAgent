@@ -1,0 +1,12 @@
+# Export 1024-d CoroFound features for survival modelling (e.g. LASSO-Cox).
+weights: weights/corofound_stage2.safetensors
+data_path: your_path/to/mace.json
+split: train
+in_channels: 3
+clip_min: -500
+clip_max: 500
+batch_size: 8
+num_workers: 4
+device: cuda:0
+seed: 2024
+out_path: outputs/features/mace_train.npz

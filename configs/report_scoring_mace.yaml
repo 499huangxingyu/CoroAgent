@@ -1,0 +1,18 @@
+# Report-based MACE scoring (adaptive prob-interval mapping).
+# Requires DEEPSEEK_API_KEY (or OPENAI_API_KEY); otherwise a deterministic
+# rule-based fallback is used so the pipeline still runs end-to-end.
+input_json: your_path/to/reports_with_prob.json    # JSON list: [{id, gt, pred, prob}]
+labels_csv: your_path/to/followup_labels.csv        # columns: ID, time, MACE/Cutoff
+id_column: ID
+time_column: interval_month
+label_column: Cutoff_MACE
+
+prompt_path: corofound/reporting/prompts/adaptive_prob_interval_mapping.md
+model: deepseek-v4-flash
+base_url: https://api.deepseek.com/v1
+temperature: 0.0
+max_tokens: 8000
+retries: 1
+
+name: MACE_scores
+out_dir: outputs/report_scoring_mace
