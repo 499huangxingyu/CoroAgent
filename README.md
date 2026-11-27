@@ -157,7 +157,7 @@ All configs live in `configs/*.yaml`. Paths to *your* data are placeholders
 `outputs/`) work out of the box. Every script accepts `--set key=value` overrides, e.g.:
 
 ```bash
-python scripts/predict.py --config configs/predict_mace.yaml --set device=cuda:1 threshold=youden
+python scripts/predict.py --config configs/predict_mace.yaml --set device=cuda:1
 ```
 
 ---
