@@ -8,18 +8,6 @@
 
 ---
 
-## Highlights
-
-| Component | Description |
-|---|---|
-| `CoroFoundCLIP` | 3D Swin Transformer image encoder + BERT text encoder, 768-d shared space |
-| Stage 1 | cardiac-focused report restructuring + cardiac-relevance-weighted InfoNCE |
-| Stage 2 | global InfoNCE + vessel-level unreality supervision (LM/LAD/LCX/RCA) |
-| `CoroFoundClassifier` | frozen encoder + MLP head for downstream tasks |
-| Report scoring | adaptive probability-interval mapping → risk score 0/1/2 + management plan |
-
----
-
 ## Installation
 
 ```bash
@@ -127,16 +115,22 @@ once on the independent test set.
 
 ## Weights
 
-Released checkpoints live in `weights/`:
+Released checkpoints are hosted on 🤗 Hugging Face
+([99xy/CoroAgent](https://huggingface.co/99xy/CoroAgent)). Download and place them
+under `weights/`:
 
-| File | Purpose |
-|---|---|
-| `corofound_stage1.safetensors` | Stage-1 (chest CT) pretrained weights |
-| `corofound_stage2.safetensors` | Stage-2 (CCTA) pretrained weights |
-| `corofound_downstream_mace.pth` | downstream MACE classifier (example) |
+| File | Purpose | Download |
+|---|---|---|
+| `corofound_stage1.safetensors` | Stage-1 (chest CT) pretrained weights | [Download](https://huggingface.co/99xy/CoroAgent/resolve/main/corofound_stage1.safetensors) |
+| `corofound_stage2.safetensors` | Stage-2 (CCTA) pretrained weights | [Download](https://huggingface.co/99xy/CoroAgent/resolve/main/corofound_stage2.safetensors) |
+| `corofound_downstream_mace.pth` | downstream MACE classifier (example) | [Download](https://huggingface.co/99xy/CoroAgent/resolve/main/corofound_downstream_mace.pth) |
 
-Loading is shape-checked; legacy keys (`cls_linear.*`) and non-persistent buffers
-(`relative_position_index`) are ignored automatically.
+Or download all at once:
+
+```bash
+pip install -U "huggingface_hub[cli]"
+huggingface-cli download 99xy/CoroAgent --include "corofound_*" --local-dir weights
+```
 
 ---
 
@@ -151,7 +145,6 @@ CoroFound/
 │   ├── evaluation/    # metrics, Youden, bootstrap, survival
 │   ├── reporting/     # report scorer (LLM + rule fallback), analysis, prompts
 │   └── utils/         # config, seed, checkpoint I/O, distributed
-├── weights/           # released checkpoints
 ├── configs/           # ready-to-run YAML configs (edit paths to your data)
 ├── scripts/           # CLI entry points
 └── samples/           # 5 demo patients + demo_scoring.py
